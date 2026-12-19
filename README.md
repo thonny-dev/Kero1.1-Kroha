@@ -27,7 +27,7 @@ A few things we care about:
 
 - The whole conversation fits in the context, up to 524,288 tokens, and no tools are needed for that. At 512K the cache takes about 140 MB. A regular transformer of the same depth would need 8 GB
 - Questions with several steps work. Ask "who founded Amazon and when is his birthday?" and Kroha writes a one-line plan, searches for the founder, then for the date, notes what it found and answers with sources. "Hi, how are you?" gets an answer without any search
-- It is small: 242M parameters, around 130 MB in int4. The goal is a model that runs on a laptop CPU
+- It is small: 267M parameters, around 150 MB in int4. The goal is a model that runs on a laptop CPU
 
 ## Architecture
 
@@ -42,18 +42,18 @@ The other 16 layers write the answer. They don't read the whole memory. A small 
 Two more pieces:
 
 - 2-gram and 3-gram hash tables (268M parameters) remember common token combinations. A token reads only four rows, so they cost almost nothing to run and can stay in regular RAM
-- The tokenizer is ours: byte-level BPE, 32,768 tokens, trained on Russian, English and Kazakh, one token per digit
+- The tokenizer is ours: byte-level BPE, 65,536 tokens, trained on Russian, English and Kazakh, one token per digit. A Russian word takes 1.7 tokens on average, a Kazakh word 1.7 and an English word 1.4. Qwen3 with its 151K vocabulary needs 2.5 tokens for a Russian word and 4.9 for a Kazakh one
 
 We train with Muon for the layer matrices and AdamW for the embeddings, on a WSD schedule. That lets us stop and pick training up again from any checkpoint
 
 | | |
 |---|---|
-| Core parameters | 242M (216.8M without embeddings) |
+| Core parameters | 267M (216.8M without embeddings) |
 | N-gram tables | 268M, lookup only |
 | Layers | 16 self (11 conv + 5 SWA) + 16 cross |
 | Context | 524,288 tokens |
 | Cache at 512K | ~140 MB |
-| Vocabulary | 32,768 |
+| Vocabulary | 65,536 |
 | Languages | Russian, English, Kazakh later |
 
 ## News
