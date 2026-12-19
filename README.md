@@ -13,6 +13,10 @@
   <a href="https://t.me/kero_kz">Telegram</a>
 </p>
 
+<p align="center">
+  <b>English</b> | <a href="README.ru.md">Русский</a>
+</p>
+
 Kroha is a small chat model for Russian and English that we are building from scratch at Kero Lab. We wrote the architecture, the tokenizer and the training code ourselves, nothing here is a fine-tune of another model
 
 ## What it does
