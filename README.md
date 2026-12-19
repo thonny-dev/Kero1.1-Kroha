@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/kero-logo.png" width="96" alt="Kero">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/kero-logo-white.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/kero-logo.png">
+    <img src="assets/kero-logo.png" width="96" alt="Kero">
+  </picture>
 </p>
 
 <h1 align="center">Kero 1.1 Kroha</h1>
